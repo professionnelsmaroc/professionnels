@@ -155,6 +155,8 @@ section{padding:4.5rem 0;scroll-margin-top:80px}
 .pro-body h3{font-size:1.15rem;margin-bottom:.2rem}
 .pro-specialty{color:var(--primary);font-weight:600;font-size:.9rem;margin-bottom:.5rem}
 .pro-location{color:var(--gray);font-size:.85rem;margin-bottom:.8rem}
+.pro-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.pro-meta span{background:var(--light-gray);padding:.25rem .6rem;border-radius:8px;font-size:.78rem;font-weight:600;color:var(--dark)}
 .pro-short{color:var(--gray);font-size:.82rem;margin:-.2rem 0 .8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pro-rating{display:inline-flex;background:#fef3c7;color:#b45309;padding:.3rem .8rem;border-radius:50px;font-size:.85rem;font-weight:700;margin-bottom:1.2rem}
 .pro-btn{width:100%;padding:.8rem;background:var(--dark);color:white;border:none;border-radius:11px;font-weight:700;cursor:pointer;font-family:inherit}
@@ -420,6 +422,10 @@ footer{background:var(--dark);color:#cbd5e1;padding:3.5rem 0 1.5rem}
 .pp-avatar-lg{top:185px}
 .pro-cover{height:120px}
 }
+@media (max-width:1100px){
+.desktop-nav{display:none}
+.menu-btn{display:flex}
+}
 @media (max-width:900px){
 .desktop-nav{display:none}
 .lang-dd{display:none}
@@ -657,7 +663,7 @@ a.appendChild(r);
 <div class="pp-head-info">
 <h2 id="ppName">Nom</h2>
 <div class="pp-specialty" id="ppSpecialty"></div>
-<div class="pp-badges"><span class="pp-badge">📍 <span id="ppCity"></span></span><span class="pp-badge pp-badge-rate" id="ppRating"></span><span class="pp-badge" id="ppReviewsCount"></span></div>
+<div class="pp-badges"><span class="pp-badge">📍 <span id="ppCity"></span></span><span class="pp-badge pp-badge-rate" id="ppRating"></span><span class="pp-badge" id="ppReviewsCount"></span><span id="ppMeta"></span></div>
 <div class="pp-social" id="ppSocial"></div>
 </div>
 <div class="pp-actions">
@@ -701,7 +707,7 @@ a.appendChild(r);
 <div class="contact-grid">
 <div class="contact-card"><div class="c-icon">📞</div><h3 data-i18n="contact_phone">Téléphone</h3><a href="tel:+212670964030">+212 6 70 96 40 30</a></div>
 <div class="contact-card"><div class="c-icon">📧</div><h3 data-i18n="contact_email">Email</h3><a href="mailto:contact@professionnelsmaroc.click">contact@professionnelsmaroc.click</a></div>
-<div class="contact-card"><div class="c-icon">💬</div><h3>WhatsApp</h3><a href="https://wa.me/670964030" target="_blank">+212 6 70 96 40 30</a></div>
+<div class="contact-card"><div class="c-icon">💬</div><h3>WhatsApp</h3><a href="https://wa.me/212670964030" target="_blank">+212 6 70 96 40 30</a></div>
 <div class="contact-card"><div class="c-icon">📍</div><h3 data-i18n="footer_location">Maroc</h3><a data-i18n="contact_city">Maroc</a></div>
 </div>
 <div class="contact-form">
@@ -725,8 +731,8 @@ a.appendChild(r);
 <div class="footer-col"><h4 data-i18n="footer_company">Entreprise</h4><ul>
 <li><a onclick="openLegalModal('about')" data-i18n="footer_about">À propos</a></li>
 <li><a onclick="showContactView()" data-i18n="footer_contact_link">Contact</a></li>
-<li><a onclick="openLegalModal('terms')" data-i18n="footer_terms">Conditions d'utilisation</a></li>
-<li><a onclick="openLegalModal('privacy')" data-i18n="footer_privacy">Confidentialité</a></li>
+<li><a href="conditions-utilisation.html" data-i18n="footer_terms">Conditions d'utilisation</a></li>
+<li><a href="politique-confidentialite.html" data-i18n="footer_privacy">Confidentialité</a></li>
 <li><a onclick="showFaqView()" data-i18n="nav_faq">FAQ</a></li>
 </ul></div>
 <div class="footer-col footer-contact">
@@ -749,7 +755,7 @@ a.appendChild(r);
 <h2 id="modalName">Nom</h2>
 <div class="modal-specialty" id="modalSpecialty"></div>
 <div class="modal-meta">📍 <span id="modalCity"></span> · 📞 <span id="modalPhone">+212</span></div>
-<div class="modal-rating" id="modalRating"></div>
+<div class="modal-rating" id="modalRating"></div><div id="modalMeta"></div>
 <div class="modal-desc" id="modalDesc"></div>
 <div class="modal-list"><h4 data-i18n="modal_services_title">Prestations proposées</h4><ul id="modalServicesList"></ul></div>
 <div class="modal-actions">
@@ -802,7 +808,7 @@ a.appendChild(r);
 <div class="form-group"><label data-i18n="auth_password">Mot de passe</label><input type="password" id="regPassword"></div>
 <div class="form-group"><label data-i18n="auth_confirm">Confirmer</label><input type="password" id="regConfirm"></div>
 </div>
-<label class="terms-check"><input type="checkbox" id="regTerms"><span><span data-i18n="auth_terms_prefix">J'accepte les</span> <a onclick="openLegalModal('terms');event.stopPropagation()" data-i18n="auth_terms_link">conditions d'utilisation</a></span></label>
+<label class="terms-check"><input type="checkbox" id="regTerms"><span><span data-i18n="auth_terms_prefix">J'accepte les</span> <a href="conditions-utilisation.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n="auth_terms_link">conditions d'utilisation</a></span></label>
 <button type="submit" class="btn-submit" data-i18n="auth_submit_register">Créer mon compte</button>
 </form>
 </div></div></div>
@@ -828,7 +834,9 @@ a.appendChild(r);
 <div class="form-group"><label>Emoji</label><input type="text" id="pfEmoji" placeholder="👨"></div>
 <div class="form-group"><label data-i18n="field_category">Catégorie</label><select id="pfCategory"></select></div>
 <div class="form-group"><label data-i18n="auth_city">Ville</label><select id="pfCity"></select></div>
-<div class="form-group"><label data-i18n="field_rating">Note (1-5)</label><input type="number" id="pfRating" min="1" max="5" step="0.1" value="4.5"></div>
+<div class="form-group"><label data-i18n="field_price">Prix indicatif dès (MAD, optionnel)</label><input type="number" id="pfPrice" min="0" step="10" placeholder="Ex : 150"></div>
+<div class="form-group"><label data-i18n="field_experience">Années d'expérience (optionnel)</label><input type="number" id="pfExperience" min="0" max="70" step="1" placeholder="Ex : 8"></div>
+<div class="form-group"><label data-i18n="field_zone">Zone de travail (optionnel)</label><input type="text" id="pfZone" placeholder="Ex : Casablanca et environs"></div>
 <div class="form-group"><label data-i18n="auth_phone">Téléphone</label><input type="text" id="pfPhone" placeholder="+212 6 ..."></div>
 <div class="form-group"><label>WhatsApp</label><input type="text" id="pfWhatsapp" placeholder="2126..."></div>
 <div class="form-group"><label>Facebook</label><input type="text" id="pfFacebook" placeholder="https://facebook.com/..."></div>
@@ -886,7 +894,7 @@ a.appendChild(r);
 <div class="legal-body" id="legalBody"></div>
 </div></div>
 <div class="cookie-banner" id="cookieBanner"><div class="cookie-inner">
-<div class="cookie-text"><span data-i18n="cookie_text">Ce site utilise des cookies pour améliorer votre expérience.</span> <a onclick="openLegalModal('privacy')" data-i18n="cookie_more">En savoir plus</a></div>
+<div class="cookie-text"><span data-i18n="cookie_text">Ce site utilise des cookies pour améliorer votre expérience.</span> <a href="politique-confidentialite.html" data-i18n="cookie_more">En savoir plus</a></div>
 <div class="cookie-actions"><button class="cookie-btn cookie-reject" onclick="rejectCookies()" data-i18n="cookie_reject">Refuser</button><button class="cookie-btn cookie-accept" onclick="acceptCookies()" data-i18n="cookie_accept">Accepter</button></div>
 </div></div>
 <button class="chat-fab" onclick="toggleChat()" aria-label="Chat">💬</button>
@@ -1252,7 +1260,7 @@ else lw.style.display="none"}
 const adEl=document.getElementById("ppAddress");
 if(adEl){if(addrForMap){adEl.style.display="";adEl.textContent="🏠 "+addrForMap}else{adEl.style.display="none";adEl.textContent=""}}
 document.getElementById("ppRating").textContent=p.reviews>0?`★ ${p.rating.toFixed(1)}`:t("reviews_none_short");
-document.getElementById("ppReviewsCount").textContent=p.reviews>0?`${p.reviews} ${t("reviews")}`:"";
+document.getElementById("ppReviewsCount").textContent=p.reviews>0?`${p.reviews} ${t("reviews")}`:"";document.getElementById("ppMeta").innerHTML=proMetaHtml(p);
 document.getElementById("ppSocial").innerHTML=socialLinksHtml(p);
 document.getElementById("ppDesc").textContent=p.desc[currentLang];
 document.getElementById("ppPhoneLink").href="tel:"+p.phone.replace(/\s/g,"");
@@ -1305,7 +1313,7 @@ if(!terms){showToast(t("auth_error_terms"));return}
 const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name,phone:full,city,role}}});
 if(error){showToast(error.message);return}
 if(data.user)await sb.from("profiles").upsert({id:data.user.id,name,email,phone:full,city,role});
-if(data.session){await initAuth();closeAuth();showToast(t("auth_success_register").replace("{n}",name.split(" ")[0]))}else{closeAuth();showToast(t("auth_check_email"))}}
+if(data.session){trackEvent("register_completed",{role:role});await initAuth();closeAuth();showToast(t("auth_success_register").replace("{n}",name.split(" ")[0]))}else{closeAuth();showToast(t("auth_check_email"))}}
 async function handleLogin(e){e.preventDefault();const email=document.getElementById("loginEmail").value.trim().toLowerCase();const pw=document.getElementById("loginPassword").value;const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error){showToast(t("auth_error_notfound"));return}await initAuth();closeAuth();showToast(t("auth_success_login").replace("{n}",currentProfile?currentProfile.name.split(" ")[0]:""))}
 async function logout(){await sb.auth.signOut();currentProfile=null;currentUserFavorites=[];updateAuthUI();showToast(t("auth_logout_success"))}
 function isAdmin(){return currentProfile&&currentProfile.role==="admin"}
@@ -1461,34 +1469,34 @@ function toggleProSvc(id,input){if(input.checked){if(!selectedProSvcIds.includes
 function renderProSvcImgRows(){const c=document.getElementById("proSvcImgs");if(selectedProSvcIds.length===0){c.innerHTML="";return}c.innerHTML=selectedProSvcIds.map(id=>{const sd=servicesData.find(s=>s.id===id);if(!sd)return"";const u=pendingProSvcImages[id]||"";return `<div class="pro-svc-img-row"><span class="svc-name">${sd.icon} ${sd.name[currentLang]}</span>${u?`<img src="${u}" alt="">`:""}<input type="file" accept="image/*" onchange="uploadProSvcImage('${id}',this.files[0])"></div>`}).join("")}
 async function uploadProSvcImage(sid,f){if(!f||!currentProfile)return;const safe=f.name.replace(/[^\w.\-]+/g,"_");const path=`prosvc/${currentProfile.id}_${sid}_${Date.now()}_${safe}`;const{error}=await sb.storage.from("pro-photos").upload(path,f);if(error){showToast(error.message);return}const{data}=sb.storage.from("pro-photos").getPublicUrl(path);pendingProSvcImages[sid]=data.publicUrl;renderProSvcImgRows()}
 function setAvatarPreview(u){const p=document.getElementById("pfAvatarPreview");if(u){p.src=u;p.style.display="block"}else{p.removeAttribute("src");p.style.display="none"}}
-function fillProFormFromData(p){document.getElementById("pfName").value=p.name;document.getElementById("pfEmoji").value=p.emoji;document.getElementById("pfCategory").value=p.category;document.getElementById("pfCity").value=citiesData.indexOf(p.city);document.getElementById("pfRating").value=p.rating;document.getElementById("pfPhone").value=p.phone;document.getElementById("pfWhatsapp").value=p.whatsapp;
+function fillProFormFromData(p){document.getElementById("pfName").value=p.name;document.getElementById("pfEmoji").value=p.emoji;document.getElementById("pfCategory").value=p.category;document.getElementById("pfCity").value=citiesData.indexOf(p.city);document.getElementById("pfPhone").value=p.phone;document.getElementById("pfWhatsapp").value=p.whatsapp;
 const L=p.links||{};document.getElementById("pfFacebook").value=L.facebook||"";document.getElementById("pfInstagram").value=L.instagram||"";document.getElementById("pfTiktok").value=L.tiktok||"";document.getElementById("pfGmb").value=L.gmb||"";document.getElementById("pfWebsite").value=L.website||"";
 document.getElementById("pfSpecFr").value=(p.specialty&&p.specialty.fr)||"";document.getElementById("pfSpecEs").value=(p.specialty&&p.specialty.es)||"";document.getElementById("pfSpecAr").value=(p.specialty&&p.specialty.ar)||"";
 document.getElementById("pfDescFr").value=(p.desc&&p.desc.fr)||"";document.getElementById("pfDescEs").value=(p.desc&&p.desc.es)||"";document.getElementById("pfDescAr").value=(p.desc&&p.desc.ar)||"";
 document.getElementById("pfShortFr").value=(p.desc&&p.desc.short_fr)||"";document.getElementById("pfShortEs").value=(p.desc&&p.desc.short_es)||"";document.getElementById("pfShortAr").value=(p.desc&&p.desc.short_ar)||"";
-document.getElementById("pfAddress").value=(p.links&&p.links.address)||"";
+document.getElementById("pfAddress").value=(p.links&&p.links.address)||"";document.getElementById("pfPrice").value=(p.links&&p.links.price_from)||"";document.getElementById("pfExperience").value=(p.links&&p.links.experience_years)||"";document.getElementById("pfZone").value=(p.links&&p.links.zone)||"";
 if(window.loadScheduleData){window.loadScheduleData((p&&p.links&&p.links.schedule)?p.links.schedule:(p&&p.schedule?p.schedule:null));}
 }
 function openProForm(proId){if(!isAdmin())return;selectedProSvcIds=[];pendingProSvcImages={};prepareProForm();
 if(proId){const p=prosData.find(x=>x.id===proId);editingProId=proId;currentPhotos=(p&&p.photos)?p.photos.slice():[];pendingAvatarUrl=(p&&p.photo_url)||null;pendingCoverUrl=(p&&p.cover_url)||null;fillProFormFromData(p);setAvatarPreview(pendingAvatarUrl);setCoverPreview(pendingCoverUrl);updateRemoveAvatarBtn();const ex=proServicesMap[proId]||[];selectedProSvcIds=ex.map(s=>s.service_id);ex.forEach(s=>{if(s.image_url)pendingProSvcImages[s.service_id]=s.image_url});renderProSvcGrid();document.getElementById("proFormTitle").textContent=t("admin_edit_pro")}
-else{editingProId=null;currentPhotos=[];pendingAvatarUrl=null;pendingCoverUrl=null;document.getElementById("proForm").reset();setAvatarPreview(null);setCoverPreview(null);updateRemoveAvatarBtn();document.getElementById("pfRating").value="4.5";renderProSvcGrid();document.getElementById("proFormTitle").textContent=t("admin_add_pro")}
+else{editingProId=null;currentPhotos=[];pendingAvatarUrl=null;pendingCoverUrl=null;document.getElementById("proForm").reset();setAvatarPreview(null);setCoverPreview(null);updateRemoveAvatarBtn();renderProSvcGrid();document.getElementById("proFormTitle").textContent=t("admin_add_pro")}
 showPhotosSection(true);renderPhotosList();renderLibraryGrid();document.getElementById("proFormModal").classList.add("active");document.body.style.overflow="hidden"}
 async function openMyProCard(){if(!currentProfile){openAuth("login");return}if(currentProfile.role!=="pro"){showToast(t("pro_only"));return}selectedProSvcIds=[];pendingProSvcImages={};prepareProForm();
 const{data,error}=await sb.from("professionals").select("*").eq("user_id",currentProfile.id).maybeSingle();
 if(!error&&data){editingProId=data.id;fillProFormFromData({id:data.id,name:data.name,emoji:data.emoji,category:data.category,specialty:data.specialty,city:citiesData[data.city_index]||citiesData[0],rating:parseFloat(data.rating),reviews:data.reviews,phone:data.phone,whatsapp:data.whatsapp,desc:data.description,links:data.links});currentPhotos=data.photos||[];pendingAvatarUrl=data.photo_url||null;pendingCoverUrl=data.cover_url||null;setAvatarPreview(pendingAvatarUrl);setCoverPreview(pendingCoverUrl);updateRemoveAvatarBtn();const ex=proServicesMap[data.id]||[];selectedProSvcIds=ex.map(s=>s.service_id);ex.forEach(s=>{if(s.image_url)pendingProSvcImages[s.service_id]=s.image_url});renderProSvcGrid();document.getElementById("proFormTitle").textContent=t("admin_edit_pro")}
-else{editingProId=null;document.getElementById("proForm").reset();document.getElementById("pfRating").value="4.5";currentPhotos=[];pendingAvatarUrl=null;pendingCoverUrl=null;setAvatarPreview(null);setCoverPreview(null);updateRemoveAvatarBtn();renderProSvcGrid();if(window.loadScheduleData)window.loadScheduleData(null);document.getElementById("proFormTitle").textContent=t("create_pro_card")}
+else{editingProId=null;document.getElementById("proForm").reset();currentPhotos=[];pendingAvatarUrl=null;pendingCoverUrl=null;setAvatarPreview(null);setCoverPreview(null);updateRemoveAvatarBtn();renderProSvcGrid();if(window.loadScheduleData)window.loadScheduleData(null);document.getElementById("proFormTitle").textContent=t("create_pro_card")}
 showPhotosSection(true);renderPhotosList();renderLibraryGrid();document.getElementById("proFormModal").classList.add("active");document.body.style.overflow="hidden"}
 function closeProForm(){document.getElementById("proFormModal").classList.remove("active");document.body.style.overflow=""}
 async function saveProSvc(proId){await sb.from("pro_services").delete().eq("pro_id",proId);for(const id of selectedProSvcIds){await sb.from("pro_services").insert({pro_id:proId,service_id:id,image_url:pendingProSvcImages[id]||null})}await loadProServicesAll()}
 async function savePro(e){e.preventDefault();const name=document.getElementById("pfName").value.trim();if(!name){showToast(t("admin_name_required"));return}
 if(!isAdmin()){if(!currentProfile||currentProfile.role!=="pro"){showToast(t("pro_only"));return}if(editingProId){const c=prosData.find(p=>p.id===editingProId);if(!c||c.user_id!==currentProfile.id){showToast(t("pro_only"));return}}}
 const cityIndex=parseInt(document.getElementById("pfCity").value)||0;
-const links={facebook:document.getElementById("pfFacebook").value.trim(),instagram:document.getElementById("pfInstagram").value.trim(),tiktok:document.getElementById("pfTiktok").value.trim(),gmb:document.getElementById("pfGmb").value.trim(),website:document.getElementById("pfWebsite").value.trim(),address:document.getElementById("pfAddress").value.trim(),schedule:(window.getScheduleData?window.getScheduleData():null)};const payload={name,emoji:document.getElementById("pfEmoji").value.trim()||"🛠️",category:document.getElementById("pfCategory").value,city_index:cityIndex,rating:parseFloat(document.getElementById("pfRating").value)||4.5,phone:document.getElementById("pfPhone").value.trim(),whatsapp:document.getElementById("pfWhatsapp").value.trim(),photos:currentPhotos,photo_url:pendingAvatarUrl,cover_url:pendingCoverUrl,links,
+const links={facebook:document.getElementById("pfFacebook").value.trim(),instagram:document.getElementById("pfInstagram").value.trim(),tiktok:document.getElementById("pfTiktok").value.trim(),gmb:document.getElementById("pfGmb").value.trim(),website:document.getElementById("pfWebsite").value.trim(),address:document.getElementById("pfAddress").value.trim(),price_from:parseFloat(document.getElementById("pfPrice").value)>0?parseFloat(document.getElementById("pfPrice").value):null,experience_years:parseInt(document.getElementById("pfExperience").value)>0?parseInt(document.getElementById("pfExperience").value):null,zone:document.getElementById("pfZone").value.trim(),schedule:(window.getScheduleData?window.getScheduleData():null)};const payload={name,emoji:document.getElementById("pfEmoji").value.trim()||"🛠️",category:document.getElementById("pfCategory").value,city_index:cityIndex,phone:document.getElementById("pfPhone").value.trim(),whatsapp:document.getElementById("pfWhatsapp").value.trim(),photos:currentPhotos,photo_url:pendingAvatarUrl,cover_url:pendingCoverUrl,links,
 specialty:{fr:document.getElementById("pfSpecFr").value.trim(),es:document.getElementById("pfSpecEs").value.trim(),ar:document.getElementById("pfSpecAr").value.trim()},
 description:{fr:document.getElementById("pfDescFr").value.trim(),es:document.getElementById("pfDescEs").value.trim(),ar:document.getElementById("pfDescAr").value.trim(),short_fr:document.getElementById("pfShortFr").value.trim(),short_es:document.getElementById("pfShortEs").value.trim(),short_ar:document.getElementById("pfShortAr").value.trim()}};
 let targetId=editingProId;
 if(editingProId){const{error}=await sb.from("professionals").update(payload).eq("id",editingProId);if(error){showToast(error.message);return}}
-else{payload.id="p"+(Date.now()%1000000);payload.reviews=0;if(!isAdmin()&&currentProfile&&currentProfile.role==="pro")payload.user_id=currentProfile.id;const{data,error}=await sb.from("professionals").insert(payload).select("id").single();if(error){showToast(error.message);return}targetId=data.id}
+else{payload.id="p"+(Date.now()%1000000);payload.reviews=0;payload.rating=0;if(!isAdmin()&&currentProfile&&currentProfile.role==="pro")payload.user_id=currentProfile.id;const{data,error}=await sb.from("professionals").insert(payload).select("id").single();if(error){showToast(error.message);return}targetId=data.id}
 await saveProSvc(targetId);await loadProfessionals();setHeroCard();renderPros(lastProsFilter.id,lastProsFilter.city,lastProsFilter.favs);
 if(isAdmin()&&document.getElementById("adminView").style.display!=="none")renderAdminProList();
 closeProForm();showToast(t("admin_saved"))}
@@ -1536,6 +1544,9 @@ el.innerHTML=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,12).ma
 Object.assign(translations.fr,{footer_popular:"Recherches populaires"});
 Object.assign(translations.es,{footer_popular:"Búsquedas populares"});
 Object.assign(translations.ar,{footer_popular:"بحث شائع"});
+Object.assign(translations.fr,{price_from:"Dès {n} MAD",experience_years:"{n} ans d'expérience",field_price:"Prix indicatif dès (MAD, optionnel)",field_experience:"Années d'expérience (optionnel)",field_zone:"Zone de travail (optionnel)",no_results_wa:"Demander sur WhatsApp"});
+Object.assign(translations.es,{price_from:"Desde {n} MAD",experience_years:"{n} años de experiencia",field_price:"Precio orientativo desde (MAD, opcional)",field_experience:"Años de experiencia (opcional)",field_zone:"Zona de trabajo (opcional)",no_results_wa:"Pedir por WhatsApp"});
+Object.assign(translations.ar,{price_from:"ابتداءً من {n} درهم",experience_years:"{n} سنة خبرة",field_price:"السعر التقريبي ابتداءً من (درهم، اختياري)",field_experience:"سنوات الخبرة (اختياري)",field_zone:"منطقة العمل (اختياري)",no_results_wa:"اطلب عبر واتساب"});
 function renderCitiesFooter(){const c=document.getElementById("footerCities");c.innerHTML=citiesData.slice(0,16).map(x=>`<li><a class="city-link" data-city="${x[currentLang]}">${x[currentLang]}</a></li>`).join("");
 c.querySelectorAll(".city-link").forEach(a=>a.addEventListener("click",()=>{const city=a.dataset.city;showMainView();setTimeout(()=>{renderPros(null,city,false);document.getElementById("pros").scrollIntoView({behavior:"smooth"});showToast(t("city_filter").replace("{c}",city))},60)}))}
 function renderFaqList(){const l=document.getElementById("faqList");const items=faqContent[currentLang]||faqContent.fr;l.innerHTML=items.map((it,i)=>`<div class="faq-item" id="faq-${i}"><button class="faq-q" onclick="toggleFaq(${i})"><span>${it.q}</span><span class="arrow">▼</span></button><div class="faq-a"><div class="faq-a-inner">${it.a}</div></div></div>`).join("")}
@@ -1556,8 +1567,8 @@ if(!filterId&&!filterCity&&!onlyFav){const seenPerson=new Set();list=list.filter
 lastProsTotal=list.length;
 const shown=list.length>prosLimit?list.slice(0,prosLimit):list;
 const g=document.getElementById("prosGrid");
-if(list.length===0){const icon=onlyFav?"♡":"🔍";const title=onlyFav?t("favorites"):t("no_results_title");const desc=onlyFav?t("favorites_empty"):t("no_results_desc");g.innerHTML=`<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`}
-else{g.innerHTML=shown.map(p=>{const fav=isFavorite(p.id);const sh=(p.desc&&p.desc[shortKey()])||"";const cov=p.cover_url?` style="background-image:url('${p.cover_url}');background-size:cover;background-position:center"`:"";return `<div class="pro-card reveal"><button class="fav-btn ${fav?"active":""}" onclick="toggleFavorite('${p.id}',event)">${fav?"♥":"♡"}</button><div class="pro-cover"${cov}><div class="pro-avatar">${proAvatarHtml(p)}</div></div><div class="pro-body"><h3>${p.name}</h3><div class="pro-specialty">${proSpecialtyCard(p)}</div><div class="pro-location">📍 ${p.city[currentLang]}</div>${sh?`<p class="pro-short">${capFirst(sh)}</p>`:""}<div class="pro-rating">${ratingText(p)}</div><button class="pro-btn" onclick="openModal('${p.id}')">${t("hero_card_contact")}</button><button class="pro-btn-secondary" onclick="showProProfile('${p.id}')">${t("view_profile")}</button></div></div>`}).join("")}
+if(list.length===0){const icon=onlyFav?"♡":"🔍";const title=onlyFav?t("favorites"):t("no_results_title");const desc=onlyFav?t("favorites_empty"):t("no_results_desc");g.innerHTML=`<div class="empty-state"><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${desc}</p>${onlyFav?"":`<p style="margin-top:1rem"><a class="btn-wa" style="display:inline-flex;padding:.7rem 1.4rem;border-radius:11px;text-decoration:none;font-weight:700" href="https://wa.me/212670964030" target="_blank">💬 ${t("no_results_wa")}</a></p>`}</div>`}
+else{g.innerHTML=shown.map(p=>{const fav=isFavorite(p.id);const sh=(p.desc&&p.desc[shortKey()])||"";const cov=p.cover_url?` style="background-image:url('${p.cover_url}');background-size:cover;background-position:center"`:"";return `<div class="pro-card reveal"><button class="fav-btn ${fav?"active":""}" onclick="toggleFavorite('${p.id}',event)">${fav?"♥":"♡"}</button><div class="pro-cover"${cov}><div class="pro-avatar">${proAvatarHtml(p)}</div></div><div class="pro-body"><h3>${p.name}</h3><div class="pro-specialty">${proSpecialtyCard(p)}</div><div class="pro-location">📍 ${p.city[currentLang]}</div>${proMetaHtml(p)}${sh?`<p class="pro-short">${capFirst(sh)}</p>`:""}<div class="pro-rating">${ratingText(p)}</div><button class="pro-btn" onclick="openModal('${p.id}')">${t("hero_card_contact")}</button><button class="pro-btn-secondary" onclick="showProProfile('${p.id}')">${t("view_profile")}</button></div></div>`}).join("")}
 const mb=document.getElementById("prosMoreBtn");if(mb)mb.style.display=shown.length<list.length?"inline-flex":"none";
 observeReveal()}
 function showMorePros(){prosLimit+=(window.matchMedia("(max-width:900px)").matches?4:6);renderPros(lastProsFilter.id,lastProsFilter.city,lastProsFilter.favs)}
@@ -1565,18 +1576,21 @@ function renderFavoritesPage(){const c=document.getElementById("favoritesGrid");
 if(!currentProfile){fc.textContent="";c.innerHTML=`<div class="empty-state"><div class="empty-icon">🔒</div><h3>${t("favorites")}</h3><p>${t("favorites_login_required")}</p></div>`;return}
 const fp=prosData.filter(p=>currentUserFavorites.includes(p.id));fc.textContent=fp.length>0?`(${fp.length})`:"";
 if(fp.length===0)c.innerHTML=`<div class="empty-state"><div class="empty-icon">♡</div><h3>${t("favorites")}</h3><p>${t("favorites_empty")}</p></div>`;
-else c.innerHTML=fp.map(p=>{const fav=true;const sh=(p.desc&&p.desc[shortKey()])||"";const cov=p.cover_url?` style="background-image:url('${p.cover_url}');background-size:cover;background-position:center"`:"";return `<div class="pro-card"><button class="fav-btn active" onclick="toggleFavorite('${p.id}',event)">♥</button><div class="pro-cover"${cov}><div class="pro-avatar">${proAvatarHtml(p)}</div></div><div class="pro-body"><h3>${p.name}</h3><div class="pro-specialty">${proSpecialtyCard(p)}</div><div class="pro-location">📍 ${p.city[currentLang]}</div>${sh?`<p class="pro-short">${capFirst(sh)}</p>`:""}<div class="pro-rating">${ratingText(p)}</div><button class="pro-btn" onclick="openModal('${p.id}')">${t("hero_card_contact")}</button><button class="pro-btn-secondary" onclick="showProProfile('${p.id}')">${t("view_profile")}</button></div></div>`}).join("")}
+else c.innerHTML=fp.map(p=>{const fav=true;const sh=(p.desc&&p.desc[shortKey()])||"";const cov=p.cover_url?` style="background-image:url('${p.cover_url}');background-size:cover;background-position:center"`:"";return `<div class="pro-card"><button class="fav-btn active" onclick="toggleFavorite('${p.id}',event)">♥</button><div class="pro-cover"${cov}><div class="pro-avatar">${proAvatarHtml(p)}</div></div><div class="pro-body"><h3>${p.name}</h3><div class="pro-specialty">${proSpecialtyCard(p)}</div><div class="pro-location">📍 ${p.city[currentLang]}</div>${proMetaHtml(p)}${sh?`<p class="pro-short">${capFirst(sh)}</p>`:""}<div class="pro-rating">${ratingText(p)}</div><button class="pro-btn" onclick="openModal('${p.id}')">${t("hero_card_contact")}</button><button class="pro-btn-secondary" onclick="showProProfile('${p.id}')">${t("view_profile")}</button></div></div>`}).join("")}
+function trackEvent(name,data){try{if(window.hj)hj('event',name)}catch(e){}try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},data||{}))}catch(e){}}
+document.addEventListener('click',function(e){const a=e.target.closest?e.target.closest('a'):null;if(!a||!a.href)return;if(a.href.indexOf('tel:')===0)trackEvent('click_call');else if(a.href.indexOf('wa.me/')>-1)trackEvent('click_whatsapp')},true);
+function proMetaHtml(p){const L=p.links||{};const out=[];const price=Number(L.price_from);if(price>0)out.push('💰 '+t('price_from').replace('{n}',price.toLocaleString()));const exp=Number(L.experience_years);if(exp>0)out.push('🧰 '+t('experience_years').replace('{n}',exp));if(L.zone)out.push('🗺️ '+L.zone);return out.length?'<div class="pro-meta">'+out.map(x=>'<span>'+x+'</span>').join('')+'</div>':''}
 function searchServices(){
 const svc=document.getElementById("serviceSelect").value;
 const city=document.getElementById("citySelect").value;
 if(!svc&&!city){showToast(t("toast_field_empty"));return}
 renderPros(svc||null,city||null,false);
-showToast(lastProsTotal>0?t("toast_search_results").replace("{n}",lastProsTotal):t("no_results_title"));
+trackEvent(lastProsTotal>0?"search":"search_no_results",{service:svc||"",city:city||"",results:lastProsTotal});showToast(lastProsTotal>0?t("toast_search_results").replace("{n}",lastProsTotal):t("no_results_title"));
 document.getElementById("pros").scrollIntoView({behavior:"smooth"});
 }
 function filterByService(id){renderPros(id,null,false);document.getElementById("pros").scrollIntoView({behavior:"smooth"})}
 function shortDescFor(p){const sk=shortKey();if(p.desc&&p.desc[sk])return p.desc[sk];const s=sampleShortDescs[p.id];if(s&&s[currentLang])return s[currentLang];const d=(p.desc&&p.desc[currentLang])||"";return d.length>140?d.slice(0,140).replace(/\s+\S*$/,"")+"…":d}
-function fillProModal(id){const p=prosData.find(x=>x.id===id);if(!p)return;document.getElementById("modalAvatar").innerHTML=proAvatarHtml(p);document.getElementById("modalName").textContent=p.name;document.getElementById("modalSpecialty").textContent=proSpecialtyCard(p);document.getElementById("modalCity").textContent=p.city[currentLang];document.getElementById("modalPhone").textContent=p.phone;document.getElementById("modalRating").textContent=ratingText(p);document.getElementById("modalDesc").textContent=shortDescFor(p);renderModalServices(p);document.getElementById("modalCallBtn").href="tel:"+p.phone.replace(/\s/g,"");document.getElementById("modalWaBtn").href="https://wa.me/"+p.whatsapp}
+function fillProModal(id){const p=prosData.find(x=>x.id===id);if(!p)return;document.getElementById("modalAvatar").innerHTML=proAvatarHtml(p);document.getElementById("modalName").textContent=p.name;document.getElementById("modalSpecialty").textContent=proSpecialtyCard(p);document.getElementById("modalCity").textContent=p.city[currentLang];document.getElementById("modalPhone").textContent=p.phone;document.getElementById("modalRating").textContent=ratingText(p);document.getElementById("modalMeta").innerHTML=proMetaHtml(p);document.getElementById("modalDesc").textContent=shortDescFor(p);renderModalServices(p);document.getElementById("modalCallBtn").href="tel:"+p.phone.replace(/\s/g,"");document.getElementById("modalWaBtn").href="https://wa.me/"+p.whatsapp}
 function renderModalServices(p){
 const ul=document.getElementById("modalServicesList");
 if(!ul)return;
